@@ -115,6 +115,12 @@ def test_evento_vazio_usa_ler_bilhete():
     assert inicio == dt.date(2026, 11, 17)
 
 
+def test_evento_com_datas_usa_datas_evento():
+    hoje = dt.date(2026, 12, 17)
+    evento = {"data_inicial": "2020-01-01", "data_final": "2020-12-31"}
+    inicio, fim = handler.ler_bilhete(evento, hoje)
+    assert inicio == dt.date(2020, 1, 1)
+    assert fim == dt.date(2020, 12, 31)
 
 
 

@@ -230,5 +230,8 @@ def ler_bilhete(event, hoje):
     if event is None or len(event) == 0:
         inicio = hoje - dt.timedelta(days=30)
         fim = hoje
+    else:
+        inicio = dt.date.fromisoformat(event["data_inicial"])
+        fim = dt.date.fromisoformat(event["data_final"])
 
     return inicio, fim
