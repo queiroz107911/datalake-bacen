@@ -21,6 +21,8 @@ from moto import mock_aws
 
 import handler
 
+import datetime as dt
+
 
 BUCKET_BRONZE = "datalake-bacen-dev-bronze-teste"
 
@@ -104,3 +106,16 @@ def test_montar_chave_s3_formato():
 
     chave = handler.montar_chave_s3("12", dt.date(2026, 6, 23))
     assert chave == "sgs/serie_codigo=12/ingestion_date=2026-06-23/dados.json"
+
+
+def test_evento_vazio_usa_ler_bilhete():
+    hoje = dt.date(2026, 12, 17)
+    inicio, fim = handler.ler_bilhete({}, hoje)
+    assert fim == hoje
+    assert inicio == dt.date(2026, 11, 17)
+
+
+
+
+
+

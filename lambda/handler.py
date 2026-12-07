@@ -44,9 +44,7 @@ SGS_URL_TEMPLATE = (
     "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json&dataInicial={data_inicial}&dataFinal={data_final}"
 )
 
-# Timeout (em segundos) para a chamada HTTP. Nunca chame uma API externa sem
-# timeout — sem ele, a Lambda pode ficar pendurada até o timeout da própria
-# Lambda, desperdiçando tempo de execução (e dinheiro).
+# Timeout (em segundos) para a chamada HTTP
 HTTP_TIMEOUT_SECONDS = 30
 
 
@@ -54,10 +52,8 @@ def _get_required_env(nome: str) -> str:
     """Lê uma variável de ambiente obrigatória ou falha de forma explícita.
     Args:
         nome: nome da variável de ambiente.
-
     Returns:
         O valor da variável.
-
     Raises:
         KeyError: se a variável não estiver definida. Falhar cedo e com mensagem
             clara é melhor do que usar um valor `None` que estoura mais adiante.
@@ -74,10 +70,8 @@ def fetch_serie(codigo: str) -> list[dict[str, Any]]:
 
     Args:
         codigo: código numérico da série (ex.: "12" para SELIC, "433" para IPCA).
-
     Returns:
         Lista de registros no formato [{"data": "DD/MM/AAAA", "valor": "x.yz"}, ...].
-
     Raises:
         urllib.error.URLError: se a chamada HTTP falhar (rede, DNS, etc.).
         urllib.error.HTTPError: se a API retornar status 4xx/5xx.
@@ -182,12 +176,10 @@ def lambda_handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
     """Ponto de entrada da Lambda (acionado pelo EventBridge).
 
     Args:
-        event: payload do evento (não usado; o agendamento não envia dados úteis).
+        event: payload do evento (não usado; o agendamento não envia dados úteis, so avisa que tem que rodar).
         context: contexto de execução da Lambda (runtime info).
-
     Returns:
         Dicionário com o resumo da execução (útil para logs/observabilidade).
-
     Raises:
         Exception: relança qualquer falha de ingestão para que a Lambda seja
             marcada como erro (e dispare alarmes/retentativas se configurados).
@@ -232,3 +224,11 @@ def lambda_handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
     }
     logger.info("Ingestão concluída: %s", resumo)
     return resumo
+
+
+def ler_bilhete(event, hoje):
+    if event is None or len(event) == 0:
+        inicio = hoje - dt.timedelta(days=30)
+        fim = hoje
+
+    return inicio, fim
